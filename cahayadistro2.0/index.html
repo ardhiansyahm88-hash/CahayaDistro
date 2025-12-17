@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fhasion Store - Belanja Online Terpercaya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: white;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease;
+        }
+
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .shop-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            animation: fadeInScale 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .shop-card:nth-child(1) { animation-delay: 0.1s; }
+        .shop-card:nth-child(2) { animation-delay: 0.2s; }
+        .shop-card:nth-child(3) { animation-delay: 0.3s; }
+        .shop-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .shop-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .shop-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .shop-card:hover .shop-image {
+            transform: scale(1.1);
+        }
+
+        .shop-content {
+            padding: 25px;
+        }
+
+        .shop-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .shop-description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .shop-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .shop-card:hover .shop-badge {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .shopee-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            background: #ee4d2d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 15px rgba(238, 77, 45, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-200px) translateX(-50px);
+                opacity: 0.3;
+            }
+            75% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0.6;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .shops-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* Instruksi untuk mengganti foto */
+        .instructions {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .instructions h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .instructions p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .instructions code {
+            background: rgba(0,0,0,0.3);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <h1>🛍️ Cahaya Distro</h1>
+            <p class="subtitle">Belanja Mudah, Harga Terjangkau di 4 Toko Pilihan Kami</p>
+        </header>
+
+    
+
+        <div class="shops-grid" id="shopsGrid"></div>
+
+        <footer>
+            <p>&copy;✔ Jahitan rapi
+✔ Bahan berkualitas
+✔ Tampilan anggun & percaya diri,
+Jadilah versi terbaik dirimu dengan gaya yang tepat 🤍</p>
+            <p>Klik kartu toko untuk langsung berbelanja di Shopee!</p>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================
+        // GANTI DATA TOKO DI SINI
+        // ============================================
+        const shops = [
+            {
+                name: "Mecloth Store",
+                description: "Koleksi fashion terlengkap dengan gaya trendy dan modern. Pakaian berkualitas untuk pria dan wanita.",
+                image: "https://down-ws-id.img.susercontent.com/id-11134216-7rask-m1c91ohy46ozc7_tn.webp",
+                // GANTI dengan link foto Anda atau gunakan "fashion.jpg" untuk foto lokal
+                shopeeUrl: "https://shopee.co.id/search?keyword=mecloth.store",
+                // GANTI dengan link Shopee toko Anda
+                badge: "Fashion &  Style "
+            },
+            {
+                name: "Hitav",
+                description: "Kami menyediakan berbagai baju cewek kekinian dengan model lucu, simpel, dan nyaman dipakai untuk aktivitas sehari-hari. Cocok untuk sekolah, hangout, atau sekadar jalan santai.",
+                image: "https://down-ws-id.img.susercontent.com/id-11134233-7r98t-lw7ae2h33o30d6_tn.webp",
+                // GANTI dengan link foto Anda
+                shopeeUrl: "https://shopee.co.id/search?keyword=hitav",
+                // GANTI dengan link Shopee toko Anda
+                badge: "Fashion & Style"
+            },
+            {
+                name: "Essi.id",
+                description: "Temukan koleksi fashion wanita elegan dan modern di Toko kami",
+                image: "https://down-ws-id.img.susercontent.com/id-11134216-7rbkb-m940guim6q8u4f_tn.webp",
+                // GANTI dengan link foto Anda
+                shopeeUrl: "https://shopee.co.id/search?keyword=essi.id",
+                // GANTI dengan link Shopee toko Anda
+                badge: "Fashion & Style"
+            },
+            {
+                name: "Mecloth.us",
+                description: "Update gaya kamu bareng kami 🔥, Toko ini menyediakan outfit cewek trendy 2025 yang terinspirasi dari fashion viral dan street style.",
+                image: "https://down-ws-id.img.susercontent.com/id-11134216-7rasf-m1895oniwlm860_tn.webp",
+                // GANTI dengan link foto Anda
+                shopeeUrl: "https://shopee.co.id/search?keyword=mecloth.us",
+                // GANTI dengan link Shopee toko Anda
+                badge: "Fashion & Style"
+            }
+        ];
+        // ============================================
+
+        // Render shop cards
+        const shopsGrid = document.getElementById('shopsGrid');
+        
+        shops.forEach(shop => {
+            const card = document.createElement('div');
+            card.className = 'shop-card';
+            card.innerHTML = `
+                <div class="shopee-icon">🛒</div>
+                <img src="${shop.image}" alt="${shop.name}" class="shop-image">
+                <div class="shop-content">
+                    <h2 class="shop-name">${shop.name}</h2>
+                    <p class="shop-description">${shop.description}</p>
+                    <span class="shop-badge">${shop.badge}</span>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => {
+                window.open(shop.shopeeUrl, '_blank');
+            });
+            
+            shopsGrid.appendChild(card);
+        });
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Add smooth scroll animation
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.shop-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (cardTop < windowHeight * 0.8) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
